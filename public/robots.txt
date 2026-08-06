@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ramnarayan-choudhary.github.io/sitemap-index.xml
