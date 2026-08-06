@@ -1,0 +1,34 @@
+---
+import { site } from '../../data/site';
+---
+
+<aside class="v3-profile-card" aria-label="Profile" transition:name="v3-profile">
+  <img
+    class="v3-portrait"
+    src="/artifacts/portrait.webp"
+    alt="Ramnarayan Choudhary"
+    width="590"
+    height="760"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="v3-profile-identity">
+    <p class="v3-profile-name">Ramnarayan Choudhary</p>
+    <p class="v3-profile-role">AI researcher and developer</p>
+  </div>
+
+  <div class="v3-profile-meta">
+    <p><span>Current</span><strong>Master’s · MBZUAI</strong><small>2025–2027</small></p>
+    <p><span>Previously</span><strong>Bachelor’s · IIT Bombay</strong><small>2021–2025</small></p>
+    <p><span>Based in</span>Abu Dhabi, UAE</p>
+  </div>
+
+  <div class="v3-profile-links">
+    <a href={site.github} rel="noreferrer">GitHub ↗</a>
+    <a href={site.linkedin} rel="noreferrer">LinkedIn ↗</a>
+    <a href={site.resume}>Résumé ↗</a>
+    <a href={`mailto:${site.email}`}>Email ↗</a>
+  </div>
+
+  <p class="v3-profile-status"><span></span> Open to research, engineering, product, and founder conversations.</p>
+</aside>
