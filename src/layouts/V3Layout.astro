@@ -1,0 +1,100 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import V3Nav from '../components/v3/V3Nav.astro';
+import V3Profile from '../components/v3/V3Profile.astro';
+import V3Footer from '../components/v3/V3Footer.astro';
+import V3SignalMap from '../components/v3/V3SignalMap.astro';
+import { site } from '../data/site';
+import '../styles/v3.css';
+
+interface Props {
+  active: 'about' | 'work' | 'background' | 'contact';
+  title: string;
+  description: string;
+  path: string;
+  pageKicker?: string;
+  pageTitle?: string;
+  pageIntro?: string;
+}
+
+const { active, title, description, path, pageKicker, pageTitle, pageIntro } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/og-v2.png', site.url).href;
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: 'AI researcher and developer',
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Abu Dhabi', addressCountry: 'AE' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Indian Institute of Technology Bombay' }],
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Mohamed bin Zayed University of Artificial Intelligence' },
+  knowsAbout: ['Natural language processing', 'Large language models', 'Personal AI', 'Agentic systems', 'Memory systems', 'Model evaluation'],
+  sameAs: [site.github, site.linkedin],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#173d35" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="v3-skip" href="#main">Skip to content</a>
+    <div class:list={["v3-page", `v3-page-${active}`]}>
+      <V3Nav active={active} />
+
+      <div class:list={["v3-banner", { compact: Boolean(pageTitle), home: active === 'about' }]} transition:name="v3-banner">
+        <div class="v3-banner-inner">
+          {pageTitle ? (
+            <div class="v3-banner-copy">
+              <p>{pageKicker}</p>
+              <h1>{pageTitle}</h1>
+              {pageIntro && <span>{pageIntro}</span>}
+            </div>
+          ) : (
+            <div class="v3-domain-row" aria-hidden="true">
+              <span><b>01</b>Personal self-intelligence</span>
+              <span><b>02</b>Agentic infrastructure</span>
+              <span><b>03</b>Frontier AI development</span>
+              <span><b>04</b>Research & system evaluation</span>
+            </div>
+          )}
+          <V3SignalMap />
+        </div>
+      </div>
+
+      <main id="main" class:list={["v3-content-shell", { "has-page-title": Boolean(pageTitle) }]}>
+        <V3Profile />
+        <div class="v3-main-column" transition:animate="fade">
+          <slot />
+        </div>
+      </main>
+
+      <V3Footer />
+    </div>
+  </body>
+</html>

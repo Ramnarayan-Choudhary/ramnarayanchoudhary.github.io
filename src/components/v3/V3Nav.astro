@@ -1,0 +1,31 @@
+---
+interface Props {
+  active: 'about' | 'work' | 'background' | 'contact';
+}
+
+const { active } = Astro.props;
+const links = [
+  { key: 'about', label: 'About', href: '/' },
+  { key: 'work', label: 'Work', href: '/work/' },
+  { key: 'background', label: 'Background', href: '/background/' },
+  { key: 'contact', label: 'Contact', href: '/contact/' },
+] as const;
+---
+
+<header class="v3-topbar" transition:name="v3-topbar">
+  <div class="v3-topbar-inner">
+    <a class="v3-name-link" href="/" data-astro-prefetch="hover">Ramnarayan Choudhary</a>
+    <nav aria-label="Primary navigation">
+      {links.map((link) => (
+        <a
+          class:list={{ active: active === link.key }}
+          aria-current={active === link.key ? 'page' : undefined}
+          href={link.href}
+          data-astro-prefetch="hover"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
